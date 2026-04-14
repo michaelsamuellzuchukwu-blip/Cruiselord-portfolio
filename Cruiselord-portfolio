@@ -1,0 +1,88 @@
+export default function Portfolio() {
+  const year = new Date().getFullYear();
+
+  const links = {
+    whatsapp: "https://wa.me/2340000000000",
+    instagram: "https://instagram.com/",
+    github: "https://github.com/",
+    linkedin: "https://linkedin.com/"
+  };
+
+  return (
+    <div className="min-h-screen bg-black text-white font-sans">
+      <header className="flex justify-between items-center p-6 max-w-6xl mx-auto">
+        <h1 className="text-xl font-bold">Cruiselord 🩺😂</h1>
+        <a href={links.whatsapp} className="px-4 py-2 bg-white text-black rounded-xl">Contact</a>
+      </header>
+
+      <section className="text-center py-24 px-6">
+        <h2 className="text-5xl md:text-6xl font-bold mb-6">Build. Trade. Entertain.</h2>
+        <p className="text-gray-400 max-w-2xl mx-auto">
+          I combine trading, medical discipline and Nigerian humor to create a powerful digital brand that makes impact and income.
+        </p>
+        <div className="flex justify-center gap-4 mt-8 flex-wrap">
+          <a href="#projects" className="px-6 py-3 bg-white text-black rounded-2xl">View Work</a>
+          <a href={links.whatsapp} className="px-6 py-3 border border-white rounded-2xl">Hire Me</a>
+        </div>
+      </section>
+
+      <section className="py-20 px-6 max-w-6xl mx-auto">
+        <h3 className="text-3xl font-semibold mb-10 text-center">Services</h3>
+        <div className="grid md:grid-cols-3 gap-6">
+          {[
+            { title: "Trading Signals", desc: "High probability setups based on liquidity and structure." },
+            { title: "Content Creation", desc: "Viral skits and engaging storytelling content." },
+            { title: "Brand Growth", desc: "Helping you turn attention into money." }
+          ].map((item) => (
+            <div key={item.title} className="bg-gray-900 p-6 rounded-2xl hover:scale-105 transition">
+              <h4 className="text-xl font-semibold mb-2">{item.title}</h4>
+              <p className="text-gray-400 text-sm">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="projects" className="py-20 px-6 bg-gray-950">
+        <h3 className="text-3xl font-semibold mb-10 text-center">Projects</h3>
+        <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          {[
+            "Forex Strategy",
+            "Comedy Skits",
+            "Fries Business"
+          ].map((project) => (
+            <div key={project} className="bg-gray-900 p-4 rounded-2xl hover:scale-105 transition">
+              <div className="h-40 bg-gray-800 rounded-xl mb-4" />
+              <h4 className="text-lg font-semibold">{project}</h4>
+              <button className="mt-4 w-full py-2 bg-white text-black rounded-xl">View</button>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="py-20 px-6 text-center max-w-3xl mx-auto">
+        <h3 className="text-3xl font-semibold mb-4">About</h3>
+        <p className="text-gray-400">
+          From charts to comedy, everything I do is built to stand out. I focus on consistency, discipline, and creativity to build a brand that wins online.
+        </p>
+      </section>
+
+      <section className="py-20 px-6 text-center">
+        <h3 className="text-3xl font-semibold mb-6">Work With Me</h3>
+        <div className="flex justify-center gap-4 flex-wrap">
+          <a href={links.whatsapp} className="px-6 py-3 bg-white text-black rounded-2xl">Buy Signals</a>
+          <a href={links.whatsapp} className="px-6 py-3 border border-white rounded-2xl">Book Me</a>
+          <a href={links.whatsapp} className="px-6 py-3 bg-white text-black rounded-2xl">Join Community</a>
+        </div>
+      </section>
+
+      <footer className="text-center text-gray-500 text-sm py-10">
+        <div className="flex justify-center gap-6 mb-4">
+          <a href={links.instagram}>Instagram</a>
+          <a href={links.github}>GitHub</a>
+          <a href={links.linkedin}>LinkedIn</a>
+        </div>
+        © {year} Cruiselord. All rights reserved.
+      </footer>
+    </div>
+  );
+}
